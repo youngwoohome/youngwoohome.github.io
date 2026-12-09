@@ -1,0 +1,31 @@
+---
+layout: site
+title: Writing
+description: Youngwoo Jung’s notes on experiments, engineering decisions, and lessons from building software.
+---
+<div class="wrap writing-page">
+  <header class="detail-header">
+    <h1>Writing</h1>
+    <p>Notes on what I tried, what broke, and what I’d do differently next time.</p>
+  </header>
+  <div class="writing-layout">
+    <section class="writing-feed" aria-labelledby="posts-title">
+      <h2 id="posts-title">Posts</h2>
+      {% if site.posts.size > 0 %}
+        {% include post-list.html posts=site.posts %}
+      {% else %}
+        <p class="empty-feed">No posts published yet.</p>
+      {% endif %}
+    </section>
+    <aside class="writing-topics" aria-labelledby="topics-title">
+      <h2 id="topics-title">Projects</h2>
+      <ul>
+        {% for project_entry in site.data.projects %}
+          {% assign key = project_entry[0] %}
+          {% assign project = project_entry[1] %}
+          <li><a href="/work/{{ key }}/">{{ project.title | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    </aside>
+  </div>
+</div>

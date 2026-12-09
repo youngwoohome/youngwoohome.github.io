@@ -1,0 +1,21 @@
+title: Youngwoo Jung
+description: Software engineer working on AI search, real-time translation, and research tools.
+url: https://youngwoohome.github.io
+permalink: /writing/:title/
+collections:
+  work:
+    output: true
+    permalink: /work/:name/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: work
+    values:
+      layout: project
+exclude:
+  - README.md

@@ -1,0 +1,16 @@
+---
+layout: site
+---
+{% assign project = site.data.projects[page.project] %}
+<article class="wrap detail-page post-page">
+  <a class="back-link" href="/writing/">All writing</a>
+  <header class="detail-header">
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %d, %Y' }}</time>
+      {% if project %}<a href="/work/{{ page.project }}/">{{ project.title | escape }}</a>{% endif %}
+    </p>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>

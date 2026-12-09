@@ -1,0 +1,14 @@
+{% assign post_limit = include.limit | default: include.posts.size %}
+<ul class="post-list">
+  {% for post in include.posts limit: post_limit %}
+    {% assign project = site.data.projects[post.project] %}
+    <li class="post-list-item">
+      <p class="post-meta">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %d, %Y' }}</time>
+        {% if project %}<span>{{ project.title | escape }}</span>{% endif %}
+      </p>
+      <h3><a href="{{ post.url | relative_url }}"{% if post.lang %} lang="{{ post.lang | escape }}"{% endif %}>{{ post.title | escape }}</a></h3>
+      {% if post.description %}<p{% if post.lang %} lang="{{ post.lang | escape }}"{% endif %}>{{ post.description | escape }}</p>{% endif %}
+    </li>
+  {% endfor %}
+</ul>

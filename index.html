@@ -1,99 +1,125 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Youngwoo Jung’s software engineering and applied machine learning portfolio, featuring Repo, MRI research, and KakaoTalk MCP.">
-  <meta name="theme-color" content="#f7f6f2">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Youngwoo Jung — Software Engineering &amp; Applied ML">
-  <meta property="og:description" content="Selected projects in research software, medical imaging, and developer tooling.">
-  <meta property="og:url" content="https://youngwoohome.github.io/">
-  <title>Youngwoo Jung — Software Engineering &amp; Applied ML</title>
-  <link rel="canonical" href="https://youngwoohome.github.io/">
-  <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
+---
+layout: site
+title: Youngwoo Jung
+---
+<section class="hero wrap" aria-labelledby="name">
+  <div class="hero-copy">
+    <p class="eyebrow">Software engineer · Applied machine learning</p>
+    <h1 id="name">Youngwoo <em>Jung</em></h1>
+    <p class="hero-lead">I build software around the way people work.</p>
+    <p class="hero-description">My work ranges from AI search that takes you back to the source to live translation that keeps pace with a meeting.</p>
+    <div class="actions">
+      <a class="button button-solid" href="#work">Explore my work</a>
+      <a class="button button-outline hero-contact" href="https://www.linkedin.com/in/youngwoo-jung/">LinkedIn</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <a class="hero-preview hero-preview-tofia" href="/work/tofia/">
+      <img src="/assets/tofia-live.jpg" width="1280" height="800" alt="">
+      <span>Tofia<small>Live meeting translation</small></span>
+    </a>
+    <a class="hero-preview hero-preview-repo" href="/work/repo/">
+      <img src="/assets/repo-reader.jpg" width="1440" height="900" alt="">
+      <span>Repo<small>Research reading and writing</small></span>
+    </a>
+  </div>
+</section>
 
-  <header class="site-header wrap">
-    <a class="wordmark" href="#top" aria-label="Youngwoo Jung, home">YJ<span>.</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="https://github.com/youngwoohome">GitHub</a>
-    </nav>
-  </header>
+<section class="section wrap" id="experience" aria-labelledby="experience-title">
+  <div class="section-heading">
+    <h2 id="experience-title">Experience</h2>
+  </div>
+  <div class="experience-list">
+    <details class="experience" open>
+      <summary>
+        <span class="experience-company">Dalpha</span>
+        <span class="experience-role">Software Engineer</span>
+        <span class="experience-period">Jul 2024 – Jul 2025 <small>Seoul, South Korea</small></span>
+        <span class="disclosure-icon" aria-hidden="true"></span>
+      </summary>
+      <ul class="experience-description">
+        <li>Built an AI agent that matched purchase-order line items to product records, replacing line-by-line comparisons in Excel.</li>
+        <li>Owned document processing and page-level citations for a hybrid search system so staff could check AI-generated answers against the original PDF page.</li>
+      </ul>
+    </details>
+    <details class="experience">
+      <summary>
+        <span class="experience-company">UCL AI Centre</span>
+        <span class="experience-role">Research Intern <small>Medical Image Computing Group</small></span>
+        <span class="experience-period">May – Jul 2023 <small>London, UK</small></span>
+        <span class="disclosure-icon" aria-hidden="true"></span>
+      </summary>
+      <ul class="experience-description">
+        <li>Developed a synthetic low-field MRI generation method that modeled white-to-grey matter ratios as part of the simulation.</li>
+      </ul>
+    </details>
+    <details class="experience">
+      <summary>
+        <span class="experience-company">Microsoft Teams project</span>
+        <span class="experience-role">Software Engineer <small>UCL Industry Exchange Network</small></span>
+        <span class="experience-period">Sep 2022 – Apr 2023 <small>London, UK</small></span>
+        <span class="disclosure-icon" aria-hidden="true"></span>
+      </summary>
+      <ul class="experience-description">
+        <li>Worked with the Teams group on a remote physiotherapy prototype that brought motion-controlled games into meetings.</li>
+        <li>Implemented upper- and lower-body gameplay features in UCL MotionInput and maintained the project site and development blog.</li>
+      </ul>
+      <p class="experience-link"><a class="text-link" href="https://techcommunity.microsoft.com/blog/educatordeveloperblog/remote-physiotherapy-in-microsoft-teams-with-ucl-motioninput-and-teams-live-shar/3804734">Read the Microsoft project write-up</a></p>
+    </details>
+  </div>
+</section>
 
-  <main class="wrap" id="main">
-    <section class="hero" aria-labelledby="name">
+<section class="section wrap" id="work" aria-labelledby="work-title">
+  <div class="section-heading">
+    <h2 id="work-title">Selected work</h2>
+    <a class="text-link" href="https://github.com/youngwoohome">More on GitHub</a>
+  </div>
+  <div class="project-grid">
+    {% include project-tile.html id='tofia' %}
+    {% include project-tile.html id='repo' %}
+    {% include project-tile.html id='mri' %}
+  </div>
+  <aside class="extra-project" aria-label="Additional project">
+    <div>
+      <h3>KakaoTalk MCP</h3>
+      <p>A macOS command-line tool and MCP server for working with the KakaoTalk desktop app.</p>
+    </div>
+    <a class="text-link" href="https://github.com/youngwoohome/kakaotalk-mcp">View source</a>
+  </aside>
+</section>
+
+<section class="section wrap profile-section" id="about" aria-labelledby="about-title">
+  <div>
+    <h2 id="about-title">About me</h2>
+    <p>At Dalpha I worked on automating tasks people were already doing in spreadsheets and PDFs. That experience shapes what I build now. I’m interested in software that saves people time while giving them enough context to check the result.</p>
+    <p class="profile-skills"><strong>Tools I work with</strong> Python, TypeScript, Rust, PyTorch, AWS and Docker</p>
+  </div>
+  <div class="education">
+    <h3>Education</h3>
+    <dl>
       <div>
-        <p class="eyebrow hero-label">Software engineering <span aria-hidden="true">/</span> Applied ML</p>
-        <h1 id="name">Youngwoo <em>Jung</em></h1>
+        <dt>Imperial College London</dt>
+        <dd>MSc Computing (AI and Machine Learning)</dd>
+        <dd class="education-date">Sep 2025 – Sep 2026</dd>
       </div>
-      <div class="hero-intro">
-        <p>I build software for research and automate everyday workflows, from reading papers to working with local apps.</p>
-        <a class="primary-link" href="#work">Explore my work</a>
-      </div>
-    </section>
-
-    <section class="work" id="work" aria-labelledby="work-heading">
-      <h2 id="work-heading">Selected work</h2>
-
-      <article class="featured">
-        <div class="featured-copy">
-          <p class="eyebrow">Research software</p>
-          <h3>Repo</h3>
-          <p>A workspace for reading and annotating research papers, asking questions with page citations, and drafting with sources close at hand.</p>
-          <p class="project-detail">Web app and Chrome / Edge extension</p>
-          <a class="featured-link" href="https://repos.wiki/">Visit Repo</a>
-        </div>
-        <figure class="featured-image">
-          <img src="assets/repo-reader.jpg" width="1440" height="900" alt="Repo displays a highlighted passage from a research paper alongside an assistant response with page citations.">
-        </figure>
-      </article>
-
-      <div class="project-grid">
-        <article class="project">
-          <p class="eyebrow">UCL final-year project</p>
-          <h3>Image Quality Transfer</h3>
-          <p>I investigated whether a 3D diffusion-GAN could improve low-field MRI images and compared its reconstructions with baseline models.</p>
-          <a class="text-link" href="https://github.com/youngwoohome/Image-Quality-Transfer">View MRI project on GitHub</a>
-        </article>
-        <article class="project">
-          <p class="eyebrow">Developer tooling</p>
-          <h3>KakaoTalk MCP</h3>
-          <p>A macOS command-line tool and MCP server that let scripts and assistants work with the KakaoTalk desktop app.</p>
-          <a class="text-link" href="https://github.com/youngwoohome/kakaotalk-mcp">View KakaoTalk MCP on GitHub</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="about" id="about" aria-labelledby="about-heading">
       <div>
-        <h2 id="about-heading">About me</h2>
-        <p class="about-copy">My background is in computer science and applied machine learning. I’m interested in how people verify an AI answer against the original source and how tools like Repo can make that easier.</p>
+        <dt>University College London</dt>
+        <dd>BSc Computer Science · First Class Honours</dd>
+        <dd class="education-date">Sep 2021 – Jun 2024</dd>
       </div>
-      <div class="education">
-        <h3 class="eyebrow">Education</h3>
-        <dl>
-          <div>
-            <dt>Imperial College London</dt>
-            <dd>MSc Computing</dd>
-          </div>
-          <div>
-            <dt>University College London</dt>
-            <dd>Computer Science · 2024</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-  </main>
+    </dl>
+  </div>
+</section>
 
-  <footer class="site-footer wrap">
-    <span>Youngwoo Jung</span>
-    <a class="text-link" href="https://github.com/youngwoohome">More work on GitHub</a>
-  </footer>
-</body>
-</html>
+<section class="section wrap writing-section" aria-labelledby="home-writing-title">
+  <div class="writing-callout">
+    <div>
+      <h2 id="home-writing-title">Writing</h2>
+      <p>Project notes, experiments, and decisions I reconsidered along the way.</p>
+    </div>
+    <a class="button button-outline" href="/writing/">Browse writing</a>
+  </div>
+  {% if site.posts.size > 0 %}
+    {% include post-list.html posts=site.posts limit=3 %}
+  {% endif %}
+</section>

@@ -1,0 +1,30 @@
+tofia:
+  title: Tofia
+  kind: Real-time AI / Founder project
+  description: A meeting copilot for following multilingual conversations live and keeping track of decisions as the discussion moves on.
+  image: /assets/tofia-live.jpg
+  alt: Tofia’s live captions show four English utterances with Korean translations.
+  width: 1280
+  height: 800
+  link: https://tofia.ai/
+  link_label: Visit Tofia
+repo:
+  title: Repo
+  kind: Research software
+  description: A workspace for annotating papers, asking questions with page citations, and drafting with supporting evidence nearby.
+  image: /assets/repo-reader.jpg
+  alt: Repo displays a research paper alongside an assistant response with page citations.
+  width: 1440
+  height: 900
+  link: https://repos.wiki/
+  link_label: Visit Repo
+mri:
+  title: Image Quality Transfer
+  kind: Applied ML / UCL final-year project
+  description: A comparison of 3D diffusion-GAN and baseline reconstructions for low-field MRI.
+  image: /assets/mri-comparison.jpg
+  alt: MRI slices compare low-field and high-field scans with reconstructions from three models.
+  width: 1200
+  height: 1194
+  link: https://github.com/youngwoohome/Image-Quality-Transfer
+  link_label: View research code

@@ -1,0 +1,24 @@
+---
+layout: site
+---
+{% assign project = site.data.projects[page.project] %}
+<div class="wrap detail-page">
+  <a class="back-link" href="/#work">All projects</a>
+  <header class="detail-header">
+    <p class="eyebrow">{{ project.kind }}</p>
+    <h1>{{ project.title | escape }}</h1>
+    <p>{{ project.description | escape }}</p>
+    <a class="button button-solid" href="{{ project.link }}">{{ project.link_label }}</a>
+  </header>
+  <figure class="detail-image project-{{ page.project }}">
+    <img src="{{ project.image }}" width="{{ project.width }}" height="{{ project.height }}" alt="{{ project.alt | escape }}">
+  </figure>
+  <div class="prose">{{ content }}</div>
+  {% assign related = site.posts | where: 'project', page.project %}
+  {% if related.size > 0 %}
+    <section class="related-writing" aria-labelledby="related">
+      <h2 id="related">More writing on {{ project.title | escape }}</h2>
+      {% include post-list.html posts=related limit=3 %}
+    </section>
+  {% endif %}
+</div>
