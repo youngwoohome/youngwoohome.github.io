@@ -19,6 +19,6 @@ lang: en
 Write the post here.
 ```
 
-Use `tofia`, `repo`, or `mri` as the project key to link a post to its case study. Omit `project` for a standalone note. Use `lang: ko` for Korean posts and `lang: en` for English posts. Use a unique filename slug, since the date does not appear in the public URL.
+Use `tofia`, `replan`, `repo`, or `mri` as the project key to link a post to its case study. Omit `project` for a standalone note. Use `lang: ko` for Korean posts and `lang: en` for English posts. Use a unique filename slug, since the date does not appear in the public URL.
 
 The repository is public. Keep private drafts off GitHub until you’re ready to share them, even when they’re excluded from the built site.

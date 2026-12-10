@@ -8,6 +8,16 @@ tofia:
   height: 800
   link: https://tofia.ai/
   link_label: Visit Tofia
+replan:
+  title: RePLAN
+  kind: LLM inference systems / Imperial MSc thesis
+  description: I designed a scheduler that shifts freed inference capacity to requests still gathering evidence late in their sampling budget. In a controlled AIME benchmark, mean request latency fell by 25.2%.
+  image: /assets/replan-aime.png
+  alt: In the AIME benchmark, mean request latency was 100 percent of baseline for adaptive stopping, 115.8 percent for naive refill, and 74.8 percent for RePLAN.
+  width: 1120
+  height: 650
+  link: https://github.com/youngwoohome/replan
+  link_label: View code and experiments
 repo:
   title: Repo
   kind: Research software
