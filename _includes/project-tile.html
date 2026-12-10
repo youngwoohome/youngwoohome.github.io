@@ -1,12 +1,21 @@
 {% assign project = site.data.projects[include.id] %}
+{% assign latest_note = site.posts | where: 'project', include.id | first %}
 <article class="project-tile project-{{ include.id }}">
   <a class="project-image" href="/work/{{ include.id }}/" aria-label="{{ project.title | escape }} case study">
     <img src="{{ project.image }}" width="{{ project.width }}" height="{{ project.height }}" alt="{{ project.alt | escape }}" loading="lazy">
   </a>
   <div class="project-copy">
-    <p class="eyebrow">{{ project.kind }}</p>
+    <p class="eyebrow">{{ project.kind | escape }}</p>
     <h3><a href="/work/{{ include.id }}/">{{ project.title | escape }}</a></h3>
     <p>{{ project.description | escape }}</p>
-    <a class="text-link" href="/work/{{ include.id }}/" aria-label="Read the {{ project.title | escape }} case study">Read case study</a>
+    <div class="project-links">
+      {% if project.product %}
+        <a class="text-link" href="{{ project.link }}">{{ project.link_label | escape }}</a>
+      {% endif %}
+      <a class="text-link" href="/work/{{ include.id }}/" aria-label="Read the {{ project.title | escape }} case study">Read case study</a>
+      {% if latest_note %}
+        <a class="text-link" href="{{ latest_note.url | relative_url }}" aria-label="Read the latest build note on {{ project.title | escape }}">Read build note</a>
+      {% endif %}
+    </div>
   </div>
 </article>

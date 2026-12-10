@@ -6,23 +6,48 @@ title: Youngwoo Jung
   <div class="hero-copy">
     <p class="eyebrow">Software engineer · Applied machine learning</p>
     <h1 id="name">Youngwoo <em>Jung</em></h1>
-    <p class="hero-lead">I build software around the way people work.</p>
-    <p class="hero-description">My work ranges from AI search that takes you back to the source to live translation that keeps pace with a meeting.</p>
+    <p class="hero-lead">I founded and built Tofia and Repo on my own.</p>
+    <p class="hero-description">Tofia helps people follow multilingual meetings in real time. Repo helps researchers check AI answers against their sources and carry evidence into their writing.</p>
     <div class="actions">
       <a class="button button-solid" href="#work">Explore my work</a>
       <a class="button button-outline hero-contact" href="https://www.linkedin.com/in/youngwoo-jung/">LinkedIn</a>
     </div>
   </div>
-  <div class="hero-art">
-    <a class="hero-preview hero-preview-tofia" href="/work/tofia/">
-      <img src="/assets/tofia-live.jpg" width="1280" height="800" alt="">
-      <span>Tofia<small>Live meeting translation</small></span>
+  <figure class="hero-feature">
+    <figcaption class="hero-feature-caption">
+      <div>
+        <span class="hero-feature-title">Tofia</span>
+        <p>Live meeting summary</p>
+      </div>
+      <a class="hero-feature-metric" href="https://tofia.ai/">
+        <strong>8,000+</strong>
+        <span>people have used Tofia in meetings</span>
+      </a>
+    </figcaption>
+    <a class="hero-feature-image" href="/work/tofia/" aria-label="View Tofia’s case study">
+      <img src="/assets/tofia-summary.jpg" width="1280" height="800" alt="Tofia’s live summary groups meeting decisions into release readiness and client communication.">
     </a>
-    <a class="hero-preview hero-preview-repo" href="/work/repo/">
-      <img src="/assets/repo-reader.jpg" width="1440" height="900" alt="">
-      <span>Repo<small>Research reading and writing</small></span>
-    </a>
+  </figure>
+</section>
+
+<section class="section wrap" id="work" aria-labelledby="work-title">
+  <div class="section-heading">
+    <h2 id="work-title">Selected work</h2>
+    <a class="text-link" href="https://github.com/youngwoohome">More on GitHub</a>
   </div>
+  <div class="project-grid">
+    {% include project-tile.html id='tofia' %}
+    {% include project-tile.html id='replan' %}
+    {% include project-tile.html id='repo' %}
+    {% include project-tile.html id='mri' %}
+  </div>
+  <aside class="extra-project" aria-label="Additional project">
+    <div>
+      <h3>KakaoTalk MCP</h3>
+      <p>A macOS command-line tool and MCP server for working with the KakaoTalk desktop app.</p>
+    </div>
+    <a class="text-link" href="https://github.com/youngwoohome/kakaotalk-mcp">View source</a>
+  </aside>
 </section>
 
 <section class="section wrap" id="experience" aria-labelledby="experience-title">
@@ -67,26 +92,6 @@ title: Youngwoo Jung
       <p class="experience-link"><a class="text-link" href="https://techcommunity.microsoft.com/blog/educatordeveloperblog/remote-physiotherapy-in-microsoft-teams-with-ucl-motioninput-and-teams-live-shar/3804734">Read the Microsoft project write-up</a></p>
     </details>
   </div>
-</section>
-
-<section class="section wrap" id="work" aria-labelledby="work-title">
-  <div class="section-heading">
-    <h2 id="work-title">Selected work</h2>
-    <a class="text-link" href="https://github.com/youngwoohome">More on GitHub</a>
-  </div>
-  <div class="project-grid">
-    {% include project-tile.html id='tofia' %}
-    {% include project-tile.html id='replan' %}
-    {% include project-tile.html id='repo' %}
-    {% include project-tile.html id='mri' %}
-  </div>
-  <aside class="extra-project" aria-label="Additional project">
-    <div>
-      <h3>KakaoTalk MCP</h3>
-      <p>A macOS command-line tool and MCP server for working with the KakaoTalk desktop app.</p>
-    </div>
-    <a class="text-link" href="https://github.com/youngwoohome/kakaotalk-mcp">View source</a>
-  </aside>
 </section>
 
 <section class="section wrap profile-section" id="about" aria-labelledby="about-title">

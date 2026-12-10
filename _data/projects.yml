@@ -1,7 +1,8 @@
 tofia:
   title: Tofia
-  kind: Real-time AI / Founder project
-  description: A meeting copilot for following multilingual conversations live and keeping track of decisions as the discussion moves on.
+  kind: Founder & sole developer
+  description: I built Tofia for multilingual meetings and designed its live summary pipeline to update only the parts affected by new transcript segments.
+  product: true
   image: /assets/tofia-live.jpg
   alt: Tofia’s live captions show four English utterances with Korean translations.
   width: 1280
@@ -22,8 +23,9 @@ replan:
   link_label: View code and experiments
 repo:
   title: Repo
-  kind: Research software
-  description: A workspace for annotating papers, asking questions with page citations, and drafting with supporting evidence nearby.
+  kind: Founder & sole developer
+  description: I built a PDF workspace where researchers can jump from an AI citation to the source page and cite a selected passage in their draft.
+  product: true
   image: /assets/repo-reader.jpg
   alt: Repo displays a research paper alongside an assistant response with page citations.
   width: 1440

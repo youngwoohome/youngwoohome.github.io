@@ -5,7 +5,7 @@ layout: site
 <div class="wrap detail-page">
   <a class="back-link" href="/#work">All projects</a>
   <header class="detail-header">
-    <p class="eyebrow">{{ project.kind }}</p>
+    <p class="eyebrow">{{ project.kind | escape }}</p>
     <h1>{{ project.title | escape }}</h1>
     {% if project.subtitle %}<p class="detail-subtitle">{{ project.subtitle | escape }}</p>{% endif %}
     <p>{{ project.description | escape }}</p>
