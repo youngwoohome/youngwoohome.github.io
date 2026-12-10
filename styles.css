@@ -75,7 +75,7 @@ a:focus-visible, summary:focus-visible {
 
 main:focus { outline: none; }
 
-section[id] { scroll-margin-top: 5.25rem; }
+section[id], .prose h2[id] { scroll-margin-top: 5.25rem; }
 
 .site-header {
   position: sticky;
