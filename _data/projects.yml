@@ -10,10 +10,12 @@ tofia:
   link_label: Visit Tofia
 replan:
   title: RePLAN
-  kind: LLM inference systems / Imperial MSc thesis
-  description: I designed a scheduler that shifts freed inference capacity to requests still gathering evidence late in their sampling budget. In a controlled AIME benchmark, mean request latency fell by 25.2%.
-  image: /assets/replan-aime.png
-  alt: In the AIME benchmark, mean request latency was 100 percent of baseline for adaptive stopping, 115.8 percent for naive refill, and 74.8 percent for RePLAN.
+  subtitle: Reallocating Released Parallelism for Large-N Adaptive Best-of-N Serving
+  kind: Imperial College London / MSc thesis
+  description: I built a scheduler that gives freed generation slots to requests still unresolved halfway through their sampling budget. In a live test with up to 128 candidates per request, it cut AMC batch completion time by 36.9% relative to adaptive stopping alone.
+  image: /assets/replan-live-scaling.png
+  alt: As the candidate budget rises from 32 to 128, the reduction in live batch completion time grows from 12.9 to 36.9 percent on AMC and from 2.6 to 26.4 percent on AIME, compared with adaptive stopping alone.
+  figure_caption: Live Qwen2.5-7B-Instruct results on one RTX 3090, based on thesis Table 5.1.
   width: 1120
   height: 650
   link: https://github.com/youngwoohome/replan

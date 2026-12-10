@@ -7,11 +7,13 @@ layout: site
   <header class="detail-header">
     <p class="eyebrow">{{ project.kind }}</p>
     <h1>{{ project.title | escape }}</h1>
+    {% if project.subtitle %}<p class="detail-subtitle">{{ project.subtitle | escape }}</p>{% endif %}
     <p>{{ project.description | escape }}</p>
     <a class="button button-solid" href="{{ project.link }}">{{ project.link_label }}</a>
   </header>
   <figure class="detail-image project-{{ page.project }}">
     <img src="{{ project.image }}" width="{{ project.width }}" height="{{ project.height }}" alt="{{ project.alt | escape }}">
+    {% if project.figure_caption %}<figcaption>{{ project.figure_caption | escape }}</figcaption>{% endif %}
   </figure>
   <div class="prose">{{ content }}</div>
   {% assign related = site.posts | where: 'project', page.project %}

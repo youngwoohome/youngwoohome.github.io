@@ -597,6 +597,11 @@ section[id] { scroll-margin-top: 5.25rem; }
   text-wrap: pretty;
 }
 
+.detail-header .detail-subtitle {
+  margin-bottom: .65rem;
+  font-weight: 650;
+}
+
 .detail-header .button { margin-top: 1.2rem; }
 
 .detail-image {
@@ -638,6 +643,22 @@ section[id] { scroll-margin-top: 5.25rem; }
 .prose p + p { margin-top: .8em; }
 
 .prose img { max-width: 100%; }
+
+.detail-image figcaption,
+.case-figure figcaption {
+  margin-top: .55rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.case-figure { margin-block: 1.4rem; }
+
+.case-figure img {
+  display: block;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+}
 
 .prose blockquote {
   margin-left: 0;

@@ -1,27 +1,42 @@
 ---
 title: RePLAN
 project: replan
-description: Imperial MSc thesis on reallocating released parallelism for large-N adaptive Best-of-N serving.
+description: Imperial College London MSc thesis on scheduling concurrent adaptive Best-of-N requests, with live generation and controlled replay benchmarks.
 ---
 
-*Reallocating Released Parallelism for Large-N Adaptive Best-of-N Serving*
+I designed, implemented, and evaluated RePLAN as my MSc individual project at Imperial College London, supervised by Prof. Hongxiang Fan.
 
-## Why early stopping leaves capacity idle
+## Which request should get the next slot?
 
-Best-of-N inference generates several candidate answers for each request. Adaptive stopping ends sampling once enough candidates support an answer. When many requests are served together, an early finish frees capacity that can help requests still reasoning. The question is which requests should receive it.
+Best-of-N reasoning generates several candidate answers for each request. Adaptive-Consistency can finish a request early if its sampled answers agree strongly enough. In a shared serving system, that early finish leaves room to start more candidates for other requests.
 
-## What I designed
+I profiled a mixed batch of 36 math problems with a budget of 128 candidates per request. **23 requests stopped by candidate 35, while the other 13 reached all 128.** Evenly dividing the extra slots among all unfinished requests can spend time generating candidates for requests that are about to finish. Waiting too long leaves fewer candidates to accelerate. I used that tension to design the scheduler. *Thesis §3.2–3.4.*
 
-RePLAN reallocates freed generation slots to requests that remain unresolved after examining at least half their sampling budget. All active requests keep their base allocation. RePLAN controls which candidate branches can start, and an unmodified vLLM engine handles token scheduling and GPU execution.
+## Refill at the midpoint
 
-Candidates can finish out of order, so the stopping rule reads them in their original sampling order. With fixed candidate traces, this preserves which candidates the rule sees and which answer it selects. [Method and implementation details](https://github.com/youngwoohome/replan/blob/main/docs/method.md)
+I built an admission controller above stock vLLM. Each request starts with the same base allowance. Waiting requests receive that allowance in arrival order before RePLAN assigns extra slots to active requests. It divides the spare slots equally among requests still unresolved halfway through their candidate budget. The slots govern how many candidate generations the controller can submit under a shared limit. vLLM handles token scheduling and KV-cache allocation.
+
+Parallel candidates can finish out of order. If candidate 3 finishes first, the controller buffers it until candidates 1 and 2 are available. The stopping rule then sees the original sampling order. With fixed candidate traces, the same rule reaches the same stopping point and selects the same answer. [Method and reference implementation](https://github.com/youngwoohome/replan/blob/main/docs/method.md)
 
 ## What the experiments showed
 
-I compared RePLAN with adaptive stopping without refill and with a policy that shares freed capacity across every unresolved request. On a single GPU with Qwen2.5-7B-Instruct and up to 128 candidates per request, the following gains are relative to adaptive stopping without refill and averaged across three runs with fixed candidate traces.
+### Live model generation
 
-- On **AMC**, batch completion time fell 52.1%, and mean end-to-end request latency fell 38.2%.
-- On **AIME**, batch completion time fell 30.7%, and mean end-to-end request latency fell 25.2%.
-- The three policies produced the same answer accuracy within each dataset comparison.
+On one 24 GB RTX 3090, I served Qwen2.5-7B-Instruct with up to 128 candidates per request. Against adaptive stopping alone, **batch completion time fell 36.9% on AMC and 26.4% on AIME**. Mean request latency fell 19.9% and 17.6%, respectively. These are averages across three paired runs, with the same answer accuracy in each paired configuration. The gains were smaller at 32 candidates and grew with the budget. *Thesis Table 5.1.*
 
-I also evaluated continuous arrivals. Across four Poisson and bursty arrival conditions, p95 request latency fell 48.2–51.9% compared with adaptive stopping without refill. [Full results and experiment conditions](https://github.com/youngwoohome/replan/blob/main/docs/results.md)
+### Why the extra slots need a gate
+
+I fixed the candidate answers and output lengths to isolate the effect of scheduling. Each replayed candidate still incurred its recorded decode work on the GPU, and the controller saw its answer only after completion. On AIME, assigning spare slots to every unfinished request **increased** mean request latency by 15.8%. Assigning them to midpoint-unresolved requests **reduced** it by 25.2%, relative to adaptive stopping alone. Against the same baseline, RePLAN cut batch completion time by 52.1% on AMC and 30.7% on AIME. Across 306 request observations over nine runs, every request in the slowest 10% of its run had reached the midpoint unresolved. Testing quarter, half, and three-quarter cutoffs on the mixed workload gave the lowest batch time and mean latency at the midpoint. *Thesis §5.2–5.3.*
+
+<figure class="case-figure">
+  <img src="/assets/replan-aime.png" width="1120" height="650" loading="lazy" alt="AIME fixed replay. With adaptive stopping set to 100 percent, mean request latency was 115.8 percent with naive refill and 74.8 percent with RePLAN.">
+  <figcaption>Controlled replay on AIME, based on thesis Table 5.2.</figcaption>
+</figure>
+
+### Requests arriving over time
+
+I replayed 36 mixed requests with staggered Poisson and burst arrivals. RePLAN reduced p95 request latency by **48.2% to 51.9%** across four finite arrival workloads. In every run, all 36 requests finished within 600 seconds of their own arrival. Without refill, 29 to 31 met that deadline on average, depending on the arrival pattern. The same policy also improved AIME replay results on Ministral-3-8B-Reasoning and Qwen3.5-9B without retuning. [Replay and arrival experiment results](https://github.com/youngwoohome/replan/blob/main/docs/results.md)
+
+## Where the result applies
+
+The evaluation focused on single-GPU serving, 7B to 9B models, math reasoning, and finite arrival traces. The gains depend on early-stopping requests freeing slots while other requests still have enough useful work left. Larger models, multiple GPUs, and sustained production traffic remain open tests. *Thesis §6.3.*
