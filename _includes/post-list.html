@@ -4,7 +4,7 @@
     <li class="entry">
       <div class="entry-heading">
         <p class="entry-title"><a class="entry-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></p>
-        <time class="date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %d, %Y' }}</time>
+        <time class="date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y' }}</time>
       </div>
       {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
     </li>

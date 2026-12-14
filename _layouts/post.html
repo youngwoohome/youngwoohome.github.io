@@ -7,7 +7,7 @@ layout: site
   <header class="detail-header">
     <h1>{{ page.title | escape }}</h1>
     <p class="meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %d, %Y' }}</time>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y' }}</time>
       {% if project %} · <a href="/work/{{ page.project }}/">{{ project.title | escape }}</a>{% endif %}
     </p>
     {% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}
