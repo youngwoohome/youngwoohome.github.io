@@ -7,7 +7,7 @@
   {% assign page_description = page.description | default: site.description %}
   <title>{{ page_title | escape }}{% unless page_title == site.title %} · {{ site.title | escape }}{% endunless %}</title>
   <meta name="description" content="{{ page_description | escape }}">
-  <meta name="theme-color" content="#f6f4ef">
+  <meta name="theme-color" content="#fcfdfd">
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{{ page_title | escape }}">
   <meta property="og:description" content="{{ page_description | escape }}">
@@ -25,7 +25,7 @@
         <a href="/#work">Work</a>
         <a href="/#experience">Experience</a>
         <a href="/#about">About</a>
-        <a class="nav-writing" href="/writing/"{% if page.url == '/writing/' %} aria-current="page"{% endif %}>Writing</a>
+        <a href="/writing/"{% if page.url == '/writing/' %} aria-current="page"{% endif %}>Writing</a>
       </nav>
       <a class="header-contact" href="https://www.linkedin.com/in/youngwoo-jung/">LinkedIn</a>
     </div>

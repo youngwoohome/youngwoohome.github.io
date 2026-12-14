@@ -5,7 +5,7 @@ title: Youngwoo Jung
 <section class="hero wrap" aria-labelledby="name">
   <div class="hero-copy">
     <p class="eyebrow">Software engineer · AI productivity</p>
-    <h1 id="name">Youngwoo <em>Jung</em></h1>
+    <h1 id="name">Youngwoo Jung</h1>
     <p class="hero-lead">I founded and built Tofia and Repo on my own.</p>
     <p class="hero-description">At Dalpha, I built AI tools for enterprise teams. I now build tools for live multilingual meetings and research writing.</p>
     <div class="actions">
@@ -13,21 +13,18 @@ title: Youngwoo Jung
       <a class="button button-outline hero-contact" href="https://www.linkedin.com/in/youngwoo-jung/">LinkedIn</a>
     </div>
   </div>
-  <figure class="hero-feature">
-    <figcaption class="hero-feature-caption">
-      <div>
-        <span class="hero-feature-title">Tofia</span>
-        <p>Live meeting summary</p>
-      </div>
-      <a class="hero-feature-metric" href="https://tofia.ai/">
-        <strong>200+</strong>
-        <span>paying customers</span>
-      </a>
-    </figcaption>
-    <a class="hero-feature-image" href="/work/tofia/" aria-label="View Tofia’s case study">
-      <img src="/assets/tofia-summary.jpg" width="1280" height="800" alt="Tofia’s live summary groups meeting decisions into release readiness and client communication.">
+  <aside class="hero-highlights" aria-label="Project results">
+    <a class="hero-highlight" href="/work/tofia/">
+      <span class="highlight-project">Tofia</span>
+      <strong>200+</strong>
+      <span class="highlight-label">paying customers</span>
     </a>
-  </figure>
+    <a class="hero-highlight" href="/work/repo/">
+      <span class="highlight-project">Repo</span>
+      <strong>1.42 s</strong>
+      <span class="highlight-label">median autocomplete time in a web benchmark</span>
+    </a>
+  </aside>
 </section>
 
 <section class="section wrap" id="work" aria-labelledby="work-title">
@@ -37,8 +34,8 @@ title: Youngwoo Jung
   </div>
   <div class="project-grid">
     {% include project-tile.html id='tofia' %}
-    {% include project-tile.html id='replan' %}
     {% include project-tile.html id='repo' %}
+    {% include project-tile.html id='replan' %}
     {% include project-tile.html id='mri' %}
   </div>
 </section>
@@ -113,12 +110,9 @@ title: Youngwoo Jung
 </section>
 
 <section class="section wrap writing-section" aria-labelledby="home-writing-title">
-  <div class="writing-callout">
-    <div>
-      <h2 id="home-writing-title">Writing</h2>
-      <p>Project notes, experiments, and decisions I reconsidered along the way.</p>
-    </div>
-    <a class="button button-outline" href="/writing/">Browse writing</a>
+  <div class="section-heading">
+    <h2 id="home-writing-title">Writing</h2>
+    <a class="text-link" href="/writing/">All posts</a>
   </div>
   {% if site.posts.size > 0 %}
     {% include post-list.html posts=site.posts limit=3 %}

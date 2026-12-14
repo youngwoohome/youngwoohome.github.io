@@ -9,8 +9,7 @@ description: Youngwoo Jung’s notes on experiments, engineering decisions, and 
     <p>Notes on what I tried, what broke, and what I’d do differently next time.</p>
   </header>
   <div class="writing-layout">
-    <section class="writing-feed" aria-labelledby="posts-title">
-      <h2 id="posts-title">Posts</h2>
+    <section aria-label="Posts">
       {% if site.posts.size > 0 %}
         {% include post-list.html posts=site.posts %}
       {% else %}
