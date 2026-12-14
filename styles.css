@@ -195,6 +195,17 @@ figcaption { margin-top: .45rem; }
 
 .prose figure { margin-block: 1.25rem; }
 
+.project-screenshot, .prose details, .prose li + li {
+  margin-top: .75rem;
+}
+
+.related-posts { padding-left: 1.25rem; }
+
+.prose summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
 .thesis-table img { width: min(100%, 25rem); }
 
 @media (max-width: 44rem) {

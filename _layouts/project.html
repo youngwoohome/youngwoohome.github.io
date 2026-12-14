@@ -7,21 +7,24 @@ layout: site
   <header class="detail-header">
     <h1>{{ project.title | escape }}</h1>
     <p class="meta">{{ project.kind | escape }}{% if project.period %} · {{ project.period | escape }}{% endif %}</p>
-    {% if project.subtitle %}<p>{{ project.subtitle | escape }}</p>{% endif %}
     <p>{{ project.description | escape }}</p>
     <p><a href="{{ project.link }}">{{ project.link_label | escape }}</a></p>
   </header>
-  {% if project.image %}
-    <figure>
-      <img src="{{ project.image }}" width="{{ project.width }}" height="{{ project.height }}" alt="{{ project.alt | escape }}" loading="lazy">
-    </figure>
-  {% endif %}
   <div class="prose">{{ content }}</div>
   {% assign related = site.posts | where: 'project', page.project %}
   {% if related.size > 0 %}
     <section class="subsection" aria-labelledby="related">
-      <h2 id="related">Blog posts on {{ project.title | escape }}</h2>
-      {% include post-list.html posts=related limit=3 %}
+      <h2 id="related">Related writing</h2>
+      <ul class="related-posts">
+        {% for post in related limit:3 %}
+          <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+        {% endfor %}
+      </ul>
     </section>
+  {% endif %}
+  {% if project.image %}
+    <figure class="project-screenshot">
+      <img src="{{ project.image }}" width="{{ project.width }}" height="{{ project.height }}" alt="{{ project.alt | escape }}" loading="lazy">
+    </figure>
   {% endif %}
 </article>

@@ -2,7 +2,7 @@ tofia:
   title: Tofia
   kind: Founder & sole developer
   period: Jan 2026 – Present
-  description: I built Tofia for multilingual meetings, with live captions, voice translation, and running summaries. By December 2026, it had reached 2,000 monthly active users and 200+ paying customers.
+  description: Live captions, voice translation, and summaries for multilingual meetings.
   product: true
   image: /assets/tofia-live.jpg
   alt: Tofia’s live captions show four English utterances with Korean translations.
@@ -12,16 +12,15 @@ tofia:
   link_label: Visit Tofia
 replan:
   title: RePLAN
-  subtitle: Reallocating Released Parallelism for Large-N Adaptive Best-of-N Serving
   kind: Imperial College London / MSc thesis
-  description: I built a scheduler that gives freed generation slots to requests still unresolved halfway through their sampling budget. In a live test with up to 128 candidates per request, it cut AMC batch completion time by 36.9% relative to adaptive stopping alone.
+  description: A vLLM scheduling controller for parallel generation in adaptive Best-of-N inference.
   link: https://github.com/youngwoohome/replan
   link_label: View code and experiments
 repo:
   title: Repo
   kind: Founder & sole developer
   period: Oct 2026 – Present
-  description: A research writing workspace that lets people select a claim, find relevant passages, and inspect the original PDF before citing a source.
+  description: A workspace for reading research papers, checking citations in the original PDF, and drafting with sources.
   product: true
   image: /assets/repo-reader.jpg
   alt: Repo displays a research paper alongside an assistant response with page citations.
