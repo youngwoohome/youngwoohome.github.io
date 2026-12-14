@@ -144,6 +144,8 @@ main:focus { outline: none; }
   color: var(--muted);
 }
 
+.entry > .entry-heading + .meta { margin-top: .15rem; }
+
 .entry strong { color: var(--ink); }
 
 .meta, .date, .back-link, figcaption {
@@ -168,9 +170,6 @@ main:focus { outline: none; }
 .education .entry:not(:first-child) { padding-top: .45rem; }
 
 .education .entry:not(:last-child) { padding-bottom: .45rem; }
-
-.education .entry > .meta,
-.experience .entry > .meta { margin-top: .15rem; }
 
 .detail-header { margin-block: .85rem 1.25rem; }
 
