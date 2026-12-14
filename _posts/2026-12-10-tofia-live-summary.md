@@ -1,30 +1,26 @@
 ---
-title: "토피아에서 실시간 회의 요약을 매번 다시 쓰지 않기로 한 이유"
-description: "전체 요약을 매번 새로 쓰던 토피아를, 새 발언에 따라 필요한 항목만 고치는 구조로 바꾼 과정."
+title: "Why I stopped rewriting Tofia’s live meeting summaries"
+description: "How I changed Tofia’s live summary to update individual points as new speech comes in."
 project: tofia
-lang: ko
+lang: en
 ---
 
-<aside class="post-summary" lang="en" aria-label="English summary">
-  <p>Tofia originally regenerated the full meeting summary whenever a new transcript segment arrived. I changed the pipeline to apply structured updates to the existing summary, so a new decision can revise an earlier point without rewriting the rest.</p>
-</aside>
+When I lose the thread in a meeting, I want to know what’s been decided and what’s still up for discussion. I built Tofia’s live summary so people could catch up while the meeting was still going.
 
-회의 중에 잠깐 흐름을 놓쳤을 때 궁금한 건 보통 “지금 어디까지 얘기됐지?”다. 토피아에 실시간 요약을 넣은 건 회의가 진행되는 동안 지금까지 정해진 내용과 여전히 논의 중인 안건을 보여주기 위해서였다.
+## The first version rewrote the whole summary
 
-## 처음에는 요약 전체를 다시 썼다
+Whenever a new transcript segment arrived, I summarized the conversation so far and replaced the summary on screen. It was a straightforward way to get the feature working. Every update produced a complete summary.
 
-새 발언이 들어올 때마다 그 시점까지의 회의 내용을 요약하고, 화면에 있던 요약을 통째로 교체했다. 입력이 들어오면 완성된 요약 한 편이 나오는 구조라 구현을 시작하기 쉬웠다.
+As meetings got longer, the repetition became obvious. A speaker could move a single deadline, and the model would still rewrite every other decision and discussion point.
 
-회의 시간이 길어지면서 이 방식의 낭비가 보였다. 새 발언이 바꾼 내용이 안건 하나의 마감일뿐이어도, 모델은 이미 정리한 다른 결정과 안건까지 다시 출력해야 했다.
+## Asking the model what to update
 
-## 무엇을 고칠지 모델에 물었다
+I started sending the existing summary and the new transcript segment together. I asked the model to return a structured set of changes, which Tofia applies to the current summary. It can add a new decision or revise an earlier one.
 
-기존 요약과 새 발언을 모델에 함께 주고, 요약에서 바꿀 내용을 구조화해서 돌려받도록 했다. 토피아는 그 변경 사항을 현재 요약에 반영한다. 새 결정이 나왔으면 추가하고, 앞서 나온 결정을 정정한 발언이면 기존 항목을 고친다.
+Say the summary reads **“Launch on Friday.”** Someone then says, “Let’s share a progress update on Friday and launch on Tuesday if QA passes.” Tofia can revise that one item to **“Progress update on Friday. Launch on Tuesday if QA passes.”** The notes about owners and other agenda items can stay as they are.
 
-예를 들어 요약에 **“금요일 출시 예정”**이 적혀 있는데, 누군가 “금요일엔 진행 상황만 공유하고 출시는 QA가 통과하면 화요일에 하죠”라고 말할 수 있다. 이 경우 해당 일정 항목을 **“금요일 진행 상황 공유, QA 통과 시 화요일 출시”**로 고치면 된다. 담당자나 다른 안건을 설명하는 문장들은 그대로 남는다.
+## When a new decision replaces an old one
 
-## 추가할지, 고쳐 쓸지
+The tricky part is figuring out which existing item a speaker is changing. If Tofia adds Tuesday’s launch as a new item, the summary now shows two launch dates. Someone who opened it to catch up still has to figure out which date is current.
 
-이 방식에서는 새 발언이 기존 요약의 **어느 항목을 바꾸는지** 알아내는 게 중요하다. 예시에서 화요일 일정을 별도 결정으로 추가하면 금요일 출시와 화요일 출시가 동시에 남는다. 사용자는 회의 내용을 놓쳐서 요약을 열었는데, 어떤 일정이 최신인지 다시 확인해야 한다.
-
-이후부터는 실시간 요약을 회의 중에 계속 수정되는 메모처럼 생각하게 됐다. 새 발언이 들어올 때 내가 모델에 묻고 싶은 질문도 구체적이 됐다. **“방금 나온 말 때문에 지금 요약에서 무엇을 고쳐야 하지?”**
+I came to think of the live summary as a set of notes that gets edited throughout the meeting. When a new segment comes in, the question I want the model to answer is **“What does this change about what we already know?”**

@@ -695,34 +695,6 @@ section[id], .prose h2[id] { scroll-margin-top: 5.25rem; }
   border-top: 1px solid var(--line);
 }
 
-.post-summary {
-  margin-bottom: 1.35rem;
-  padding: .85rem 1rem;
-  border-left: 2px solid var(--accent);
-  background: #efeaf6;
-  color: var(--muted);
-}
-
-.post-page:lang(ko) h1,
-.post-page:lang(ko) .prose h2,
-.post-list h3 a:lang(ko) {
-  font-family: var(--sans);
-  font-weight: 650;
-  line-height: 1.2;
-  word-break: keep-all;
-}
-
-.post-page:lang(ko) .detail-header h1 {
-  max-width: 25ch;
-  font-size: clamp(2.1rem, 5vw, 4rem);
-}
-
-.post-page p:lang(ko) { word-break: keep-all; }
-
-.post-page:lang(ko) .prose h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); }
-
-.post-list h3 a:lang(ko) { font-size: clamp(1.3rem, 2.7vw, 2rem); }
-
 .writing-page {
   min-height: 65vh;
 }
