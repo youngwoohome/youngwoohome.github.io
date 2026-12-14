@@ -11,7 +11,12 @@ description: Products and research by Youngwoo Jung.
     {% assign project = site.data.projects[id] %}
     <li class="entry">
       <div class="entry-heading">
-        <h2><a class="entry-link" href="/work/{{ id }}/">{{ project.title | escape }}</a></h2>
+        <div class="project-links">
+          <h2><a class="entry-link" href="/work/{{ id }}/">{{ project.title | escape }}</a></h2>
+          {% if project.product %}
+            <a class="meta" href="{{ project.link | escape }}">{{ project.link_label | escape }}</a>
+          {% endif %}
+        </div>
         {% if project.period %}<span class="date">{{ project.period | escape }}</span>{% endif %}
       </div>
       <p class="meta">{{ project.kind | escape }}</p>
