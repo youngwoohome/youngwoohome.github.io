@@ -7,7 +7,7 @@
   {% assign page_description = page.description | default: site.description %}
   <title>{{ page_title | escape }}{% unless page_title == site.title %} · {{ site.title | escape }}{% endunless %}</title>
   <meta name="description" content="{{ page_description | escape }}">
-  <meta name="theme-color" content="#fcfdfd">
+  <meta name="theme-color" content="#f5f1e9">
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{{ page_title | escape }}">
   <meta property="og:description" content="{{ page_description | escape }}">
