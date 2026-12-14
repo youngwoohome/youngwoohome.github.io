@@ -5,7 +5,7 @@ tab: Project
 description: Products and research by Youngwoo Jung.
 ---
 <h1 class="visually-hidden">Project</h1>
-{% assign project_ids = 'tofia,repo,replan,mri' | split: ',' %}
+{% assign project_ids = 'tofia,repo,replan' | split: ',' %}
 <ul class="entries">
   {% for id in project_ids %}
     {% assign project = site.data.projects[id] %}

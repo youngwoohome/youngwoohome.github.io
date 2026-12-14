@@ -2,7 +2,7 @@ tofia:
   title: Tofia
   kind: Founder & sole developer
   period: Jan 2026 – Present
-  description: A real-time meeting copilot for live captions and voice translation. I cut summary output tokens by 40% per meeting by updating only the points affected by new speech.
+  description: I built Tofia for multilingual meetings, with live captions, voice translation, and running summaries. By December 2026, it had reached 2,000 monthly active users and 200+ paying customers.
   product: true
   image: /assets/tofia-live.jpg
   alt: Tofia’s live captions show four English utterances with Korean translations.
@@ -21,7 +21,7 @@ repo:
   title: Repo
   kind: Founder & sole developer
   period: Oct 2026 – Present
-  description: An AI research writing copilot. Researchers can select a claim, jump to a highlighted passage in the original PDF, and use source-grounded autocomplete as they draft.
+  description: A research writing workspace that lets people select a claim, find relevant passages, and inspect the original PDF before citing a source.
   product: true
   image: /assets/repo-reader.jpg
   alt: Repo displays a research paper alongside an assistant response with page citations.
@@ -29,13 +29,3 @@ repo:
   height: 900
   link: https://repos.wiki/
   link_label: Visit Repo
-mri:
-  title: Image Quality Transfer
-  kind: Applied ML / UCL final-year project
-  description: A comparison of 3D diffusion-GAN and baseline reconstructions for low-field MRI.
-  image: /assets/mri-comparison.jpg
-  alt: MRI slices compare low-field and high-field scans with reconstructions from three models.
-  width: 1200
-  height: 1194
-  link: https://github.com/youngwoohome/Image-Quality-Transfer
-  link_label: View research code

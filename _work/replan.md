@@ -6,6 +6,8 @@ description: Imperial College London MSc thesis on scheduling concurrent adaptiv
 
 I designed, implemented, and evaluated RePLAN as my MSc individual project at Imperial College London, supervised by Prof. Hongxiang Fan.
 
+Relative to adaptive stopping alone, giving every unfinished request more slots **increased mean request latency by 15.8%** in a controlled AIME replay. Giving slots only to requests still unresolved halfway through their candidate budget **reduced it by 25.2%**. Both policies ran on identical candidate traces.
+
 ## Which request should get the next slot?
 
 Best-of-N reasoning generates several candidate answers for each request. Adaptive-Consistency can finish a request early if its sampled answers agree strongly enough. In a shared serving system, that early finish leaves room to start more candidates for other requests.
@@ -31,9 +33,9 @@ On one 24 GB RTX 3090, I served Qwen2.5-7B-Instruct with up to 128 candidates pe
   <figcaption>Thesis Table 5.1, p. 33. Live generation relative to adaptive stopping alone. BCT is batch completion time and E2E is request latency.</figcaption>
 </figure>
 
-### Why the extra slots need a gate
+### Testing which requests should get extra slots
 
-I fixed the candidate answers and output lengths to isolate the effect of scheduling. Each replayed candidate still incurred its recorded decode work on the GPU, and the controller saw its answer only after completion. On AIME, assigning spare slots to every unfinished request **increased** mean request latency by 15.8%. Assigning them to midpoint-unresolved requests **reduced** it by 25.2%, relative to adaptive stopping alone. Against the same baseline, RePLAN cut batch completion time by 52.1% on AMC and 30.7% on AIME. Across 306 request observations over nine runs, every request in the slowest 10% of its run had reached the midpoint unresolved. Testing quarter, half, and three-quarter cutoffs on the mixed workload gave the lowest batch time and mean latency at the midpoint. *Thesis §5.2–5.3.*
+I held candidate answers and output lengths fixed to isolate the effect of scheduling. Each replayed candidate still incurred its recorded decode work on the GPU, and the controller saw its answer only after completion. On the mixed workload, I tested quarter, half, and three-quarter cutoffs. The midpoint gave the lowest batch completion time and mean request latency among those cutoffs. Across 306 request observations over nine runs, every request in the slowest 10% of its run had reached the midpoint unresolved. *Thesis §5.2–5.3.*
 
 <figure class="thesis-table">
   <a href="/assets/replan-thesis-table-5-2.png" aria-label="Open thesis Table 5.2 at full resolution">
