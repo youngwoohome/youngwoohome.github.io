@@ -1,38 +1,41 @@
 ---
 layout: site
-title: Experience
-tab: Experience
+title: About
+tab: About
+description: About Youngwoo Jung, a software engineer and founder of Tofia and Repo.
 ---
-<h1 class="visually-hidden" id="experience">Experience</h1>
-<ul class="entries">
-  <li class="entry">
-    <div class="entry-heading">
-      <h2>Dalpha</h2>
-      <span class="date">Jul 2024 – Jul 2025</span>
-    </div>
-    <p class="meta">Software Engineer · Seoul, South Korea</p>
-    <p>Built an AI agent to match Würth’s purchase orders to product records, replacing Excel lookups. Average matching time fell from <strong>40 to 10 minutes per order</strong> and mismatches from <strong>5% to 1%</strong> across 10,000 line items.</p>
-    <p>Owned PDF processing and page citations for Daesang’s hybrid search across about 300 internal PDFs. Internal testing found <strong>70% less time</strong> spent finding and verifying answers.</p>
-  </li>
-  <li class="entry">
-    <div class="entry-heading">
-      <h2>UCL AI Centre</h2>
-      <span class="date">May – Jul 2023</span>
-    </div>
-    <p class="meta">Research Intern · Medical Image Computing Group · London, UK</p>
-    <p>Developed a method for generating synthetic low-field MRI data that explicitly modeled the ratio of white matter to grey matter.</p>
-  </li>
-  <li class="entry">
-    <div class="entry-heading">
-      <h2>Microsoft Teams project</h2>
-      <span class="date">Sep 2022 – Apr 2023</span>
-    </div>
-    <p class="meta">Software Engineer · UCL Industry Exchange Network · London, UK</p>
-    <p>Built upper- and lower-body interactions in UCL MotionInput for a remote physiotherapy app with the Teams group. Built and maintained the project documentation site and development blog.</p>
-    <p><a href="https://techcommunity.microsoft.com/blog/educatordeveloperblog/remote-physiotherapy-in-microsoft-teams-with-ucl-motioninput-and-teams-live-shar/3804734">Microsoft project write-up</a></p>
-  </li>
-</ul>
+<h1 class="visually-hidden">About</h1>
+<div class="prose">
+  <p>I’m Youngwoo Jung, a software engineer. I founded and built <a href="/work/tofia/">Tofia</a> for multilingual meetings and <a href="/work/repo/">Repo</a> for research writing. Previously, I built AI tools for enterprise teams at Dalpha.</p>
+  <p>I’m interested in software that saves people time and gives them enough context to check the result.</p>
+</div>
+
+<section class="subsection" aria-labelledby="education">
+  <h2 id="education">Education</h2>
+  <ul class="entries">
+    <li class="entry">
+      <div class="entry-heading">
+        <h3>Imperial College London</h3>
+        <span class="date">Sep 2025 – Sep 2026</span>
+      </div>
+      <p class="meta">MSc Computing (Artificial Intelligence and Machine Learning)</p>
+      <p><a href="/work/replan/">MSc thesis · RePLAN</a></p>
+    </li>
+    <li class="entry">
+      <div class="entry-heading">
+        <h3>University College London</h3>
+        <span class="date">Sep 2021 – Jun 2024</span>
+      </div>
+      <p class="meta">BSc Computer Science · First Class Honours · Intelligent systems</p>
+    </li>
+  </ul>
+</section>
+
+<section class="subsection" aria-labelledby="tools">
+  <h2 id="tools">Tools</h2>
+  <p>Python, TypeScript, JavaScript, React, Node.js, PostgreSQL, Docker, AWS, Git, LangChain, LangGraph, and PyTorch.</p>
+</section>
 <script>
-  const oldPage = { '#work': '/projects/', '#about': '/about/' }[window.location.hash];
+  const oldPage = { '#work': '/projects/', '#experience': '/experience/' }[window.location.hash];
   if (oldPage) window.location.replace(oldPage);
 </script>

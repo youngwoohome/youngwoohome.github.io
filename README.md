@@ -1,6 +1,6 @@
 # Youngwoo Jung’s portfolio
 
-GitHub Pages builds this site from `main` with Jekyll. The homepage contains Experience. The shared navigation is in `_data/navigation.yml`, and case studies live in `_work/`.
+GitHub Pages builds this site from `main` with Jekyll. The homepage contains About. The shared navigation is in `_data/navigation.yml`, and case studies live in `_work/`.
 
 ## Publish a blog post
 

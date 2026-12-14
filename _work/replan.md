@@ -24,13 +24,29 @@ Parallel candidates can finish out of order. If candidate 3 finishes first, the 
 
 On one 24 GB RTX 3090, I served Qwen2.5-7B-Instruct with up to 128 candidates per request. Against adaptive stopping alone, **batch completion time fell 36.9% on AMC and 26.4% on AIME**. Mean request latency fell 19.9% and 17.6%, respectively. These are averages across three paired runs, with the same answer accuracy in each paired configuration. The gains were smaller at 32 candidates and grew with the budget. *Thesis Table 5.1.*
 
+<figure class="thesis-table">
+  <a href="/assets/replan-thesis-table-5-1.png" aria-label="Open thesis Table 5.1 at full resolution">
+    <img src="/assets/replan-thesis-table-5-1.png" width="1569" height="945" loading="lazy" alt="Table 5.1. At candidate budgets of 32, 64, and 128, batch completion time fell by 12.9%, 20.3%, and 36.9% on AMC, and 2.6%, 9.1%, and 26.4% on AIME.">
+  </a>
+  <figcaption>Thesis Table 5.1, p. 33. Live generation relative to adaptive stopping alone. BCT is batch completion time and E2E is request latency.</figcaption>
+</figure>
+
 ### Why the extra slots need a gate
 
 I fixed the candidate answers and output lengths to isolate the effect of scheduling. Each replayed candidate still incurred its recorded decode work on the GPU, and the controller saw its answer only after completion. On AIME, assigning spare slots to every unfinished request **increased** mean request latency by 15.8%. Assigning them to midpoint-unresolved requests **reduced** it by 25.2%, relative to adaptive stopping alone. Against the same baseline, RePLAN cut batch completion time by 52.1% on AMC and 30.7% on AIME. Across 306 request observations over nine runs, every request in the slowest 10% of its run had reached the midpoint unresolved. Testing quarter, half, and three-quarter cutoffs on the mixed workload gave the lowest batch time and mean latency at the midpoint. *Thesis §5.2–5.3.*
 
-<figure class="case-figure">
-  <img src="/assets/replan-aime.png" width="1120" height="650" loading="lazy" alt="AIME fixed replay. With adaptive stopping set to 100 percent, mean request latency was 115.8 percent with naive refill and 74.8 percent with RePLAN.">
-  <figcaption>Controlled replay on AIME, based on thesis Table 5.2.</figcaption>
+<figure class="thesis-table">
+  <a href="/assets/replan-thesis-table-5-2.png" aria-label="Open thesis Table 5.2 at full resolution">
+    <img src="/assets/replan-thesis-table-5-2.png" width="1834" height="729" loading="lazy" alt="Table 5.2. On AIME, naive refill increased mean request latency by 15.8%, while RePLAN reduced it by 25.2% relative to adaptive stopping alone.">
+  </a>
+  <figcaption>Thesis Table 5.2, p. 34. Refill policies compared on identical candidate traces at N = 128.</figcaption>
+</figure>
+
+<figure>
+  <a href="/assets/replan-thesis-figure-5-1.png" aria-label="Open thesis Figure 5.1 at full resolution">
+    <img src="/assets/replan-thesis-figure-5-1.png" width="3707" height="2850" loading="lazy" alt="Four time series show KV-cache occupancy, waiting requests, generation throughput, and requests completed. RePLAN finishes the 36-request workload first.">
+  </a>
+  <figcaption>Thesis Figure 5.1, p. 36. Runtime traces for a mixed 36-request replay at N = 128. The lines show means across three runs and the shading shows the observed range.</figcaption>
 </figure>
 
 ### Requests arriving over time

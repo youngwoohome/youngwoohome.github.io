@@ -11,10 +11,11 @@ layout: site
     <p>{{ project.description | escape }}</p>
     <p><a href="{{ project.link }}">{{ project.link_label | escape }}</a></p>
   </header>
-  <figure>
-    <img src="{{ project.image }}" width="{{ project.width }}" height="{{ project.height }}" alt="{{ project.alt | escape }}" loading="lazy">
-    {% if project.figure_caption %}<figcaption>{{ project.figure_caption | escape }}</figcaption>{% endif %}
-  </figure>
+  {% if project.image %}
+    <figure>
+      <img src="{{ project.image }}" width="{{ project.width }}" height="{{ project.height }}" alt="{{ project.alt | escape }}" loading="lazy">
+    </figure>
+  {% endif %}
   <div class="prose">{{ content }}</div>
   {% assign related = site.posts | where: 'project', page.project %}
   {% if related.size > 0 %}
