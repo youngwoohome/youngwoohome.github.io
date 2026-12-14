@@ -161,6 +161,16 @@ main:focus { outline: none; }
 
 .subsection > h2 { margin-bottom: .75rem; }
 
+.education { margin-top: 1.25rem; }
+
+.education > h2 { margin-bottom: .45rem; }
+
+.education .entry:not(:first-child) { padding-top: .45rem; }
+
+.education .entry:not(:last-child) { padding-bottom: .45rem; }
+
+.education .entry > .meta { margin-top: .15rem; }
+
 .detail-header { margin-block: .85rem 1.25rem; }
 
 .detail-header p { margin-top: .55rem; }
