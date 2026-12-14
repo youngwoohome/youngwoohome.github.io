@@ -17,6 +17,8 @@ As meetings got longer, the repetition became obvious. A speaker could move a si
 
 I started sending the existing summary and the new transcript segment together. I asked the model to return a structured set of changes, which Tofia applies to the current summary. It can add a new decision or revise an earlier one.
 
+This change cut LLM output tokens per meeting by **40%** compared with regenerating the full summary on every update.
+
 Say the summary reads **“Launch on Friday.”** Someone then says, “Let’s share a progress update on Friday and launch on Tuesday if QA passes.” Tofia can revise that one item to **“Progress update on Friday. Launch on Tuesday if QA passes.”** The notes about owners and other agenda items can stay as they are.
 
 ## When a new decision replaces an old one

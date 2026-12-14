@@ -1,7 +1,8 @@
 tofia:
   title: Tofia
   kind: Founder & sole developer
-  description: I built Tofia for multilingual meetings and designed its live summary pipeline to update only the parts affected by new transcript segments.
+  period: Jan 2026 – Present
+  description: A real-time meeting copilot for live captions and voice translation. I cut summary output tokens by 40% per meeting by updating only the points affected by new speech.
   product: true
   image: /assets/tofia-live.jpg
   alt: Tofia’s live captions show four English utterances with Korean translations.
@@ -24,7 +25,8 @@ replan:
 repo:
   title: Repo
   kind: Founder & sole developer
-  description: I built a research PDF reader that streams source-linked paper summaries and helps researchers find and review passages to cite in their drafts.
+  period: Oct 2026 – Present
+  description: An AI research writing copilot. Researchers can select a claim, jump to a highlighted passage in the original PDF, and use source-grounded autocomplete as they draft.
   product: true
   image: /assets/repo-reader.jpg
   alt: Repo displays a research paper alongside an assistant response with page citations.
