@@ -510,7 +510,7 @@ section[id], .prose h2[id] { scroll-margin-top: 5.25rem; }
 
 .project-tofia a:focus-visible { outline-color: #e3d3ff; }
 
-.extra-project, .writing-callout {
+.writing-callout {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -518,15 +518,7 @@ section[id], .prose h2[id] { scroll-margin-top: 5.25rem; }
   gap: .9rem 1.5rem;
 }
 
-.extra-project {
-  margin-top: 1.25rem;
-  padding: 1.2rem 0;
-  border-block: 1px solid var(--line);
-}
-
-.extra-project h3 { font-size: 1.125rem; }
-
-.extra-project p, .writing-callout p, .profile-section p, .education dd {
+.writing-callout p, .profile-section p, .education dd {
   color: var(--muted);
 }
 

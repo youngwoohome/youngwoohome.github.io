@@ -1,17 +1,19 @@
 ---
 title: Repo
 project: repo
-description: Connecting PDF reading, citations, and research writing in a browser workspace.
+description: How I made paper overviews usable sooner, improved citation search, and fixed whole-PDF translation in Repo.
 ---
 
-## Reading with sources in view
+I built Repo around a loop researchers repeat throughout a project. Read a paper, check the evidence behind a claim, and use that evidence in a draft. The web reader and browser extensions share the PDF viewer.
 
-Repo combines a PDF reader, annotation tools, and an assistant in a browser workspace. A reader can ask about a passage and use a page citation in the answer to jump back to the paper. Keeping the page and the answer together makes checking the source a normal part of reading.
+## Showing verified key points while the overview generates
 
-## Carrying evidence into a draft
+In the first version, the overview appeared only once the complete answer passed validation and was saved. In three production runs on the same paper, a fresh overview took about 30 seconds at the median. The model accounted for roughly 95% of the wait. I changed the server to release completed key points with verified source passages while the same model call finishes the rest. In a controlled test, the first clickable point appeared about two seconds before the full overview on both web and Chrome.
 
-The writing workspace can cite a selected passage from a PDF while a draft is open. The reader can move from a relevant paragraph to a source-backed note without losing their place in the document.
+## Letting the author judge whether a source supports a claim
 
-## Web and browser extensions
+I changed Cite into a passage search. The writer selects a sentence, reviews matching excerpts in the original PDFs, and decides which citation to insert. The search returns an empty list when no excerpt meets the relevance threshold. In a small development set, the expected paper appeared for 17 of 18 positive examples, and the selected excerpt landed on the expected page in 10. All eight unrelated examples returned empty lists. The gap between finding the right paper and finding the right passage is why the preview opens the exact excerpt.
 
-The web app and the Chrome and Edge extensions share the viewer. PDF rendering, text recognition, and annotation processing can run locally in the browser.
+## Fixing a translation failure that only showed up in production
+
+When whole-PDF translation started returning a 503, I traced the failure to the page counter that runs before queue admission. The production image had pruned the PDF parser as a development dependency. I moved it into the runtime install and added an image check that loads it. I verified locally, using production-only installs, that fresh PDFs could enter the queue from both the web and Chrome extension origins.

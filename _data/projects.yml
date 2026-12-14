@@ -24,7 +24,7 @@ replan:
 repo:
   title: Repo
   kind: Founder & sole developer
-  description: I built a PDF workspace where researchers can jump from an AI citation to the source page and cite a selected passage in their draft.
+  description: I built a research PDF reader that streams source-linked paper summaries and helps researchers find and review passages to cite in their drafts.
   product: true
   image: /assets/repo-reader.jpg
   alt: Repo displays a research paper alongside an assistant response with page citations.
