@@ -169,7 +169,8 @@ main:focus { outline: none; }
 
 .education .entry:not(:last-child) { padding-bottom: .45rem; }
 
-.education .entry > .meta { margin-top: .15rem; }
+.education .entry > .meta,
+.experience .entry > .meta { margin-top: .15rem; }
 
 .detail-header { margin-block: .85rem 1.25rem; }
 
