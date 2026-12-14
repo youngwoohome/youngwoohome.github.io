@@ -1,10 +1,10 @@
 # Youngwoo Jung’s portfolio
 
-GitHub Pages builds this site from `main` with Jekyll. The homepage is `index.html`, and project case studies live in `_work/`.
+GitHub Pages builds this site from `main` with Jekyll. The homepage contains Experience. The shared navigation is in `_data/navigation.yml`, and case studies live in `_work/`.
 
-## Publish a Writing post
+## Publish a blog post
 
-Create `_posts/YYYY-MM-DD-your-title.md`, add the front matter below, and write the title, description, and body in English. Use Markdown for the body. Commit it to `main` when it’s ready to publish. The post appears at `/writing/your-title/` and on the Writing index.
+Create `_posts/YYYY-MM-DD-your-title.md`, add the front matter below, and write the title, description, and body in English. Use Markdown for the body. Commit it to `main` when it’s ready to publish. The post appears at `/writing/your-title/` and in the Blog tab.
 
 ```markdown
 ---

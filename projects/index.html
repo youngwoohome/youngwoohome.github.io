@@ -1,0 +1,21 @@
+---
+layout: site
+title: Project
+tab: Project
+description: Products and research by Youngwoo Jung.
+---
+<h1 class="visually-hidden">Project</h1>
+{% assign project_ids = 'tofia,repo,replan,mri' | split: ',' %}
+<ul class="entries">
+  {% for id in project_ids %}
+    {% assign project = site.data.projects[id] %}
+    <li class="entry">
+      <div class="entry-heading">
+        <h2><a class="entry-link" href="/work/{{ id }}/">{{ project.title | escape }}</a></h2>
+        {% if project.period %}<span class="date">{{ project.period | escape }}</span>{% endif %}
+      </div>
+      <p class="meta">{{ project.kind | escape }}</p>
+      <p>{{ project.description | escape }}</p>
+    </li>
+  {% endfor %}
+</ul>

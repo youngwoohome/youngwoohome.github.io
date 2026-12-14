@@ -2,25 +2,25 @@
 layout: site
 ---
 {% assign project = site.data.projects[page.project] %}
-<div class="wrap detail-page">
-  <a class="back-link" href="/#work">All projects</a>
+<article>
+  <a class="back-link" href="/projects/">All projects</a>
   <header class="detail-header">
-    <p class="eyebrow">{{ project.kind | escape }}{% if project.period %} · {{ project.period | escape }}{% endif %}</p>
     <h1>{{ project.title | escape }}</h1>
-    {% if project.subtitle %}<p class="detail-subtitle">{{ project.subtitle | escape }}</p>{% endif %}
+    <p class="meta">{{ project.kind | escape }}{% if project.period %} · {{ project.period | escape }}{% endif %}</p>
+    {% if project.subtitle %}<p>{{ project.subtitle | escape }}</p>{% endif %}
     <p>{{ project.description | escape }}</p>
-    <a class="button button-solid" href="{{ project.link }}">{{ project.link_label }}</a>
+    <p><a href="{{ project.link }}">{{ project.link_label | escape }}</a></p>
   </header>
-  <figure class="detail-image project-{{ page.project }}">
-    <img src="{{ project.image }}" width="{{ project.width }}" height="{{ project.height }}" alt="{{ project.alt | escape }}">
+  <figure>
+    <img src="{{ project.image }}" width="{{ project.width }}" height="{{ project.height }}" alt="{{ project.alt | escape }}" loading="lazy">
     {% if project.figure_caption %}<figcaption>{{ project.figure_caption | escape }}</figcaption>{% endif %}
   </figure>
   <div class="prose">{{ content }}</div>
   {% assign related = site.posts | where: 'project', page.project %}
   {% if related.size > 0 %}
-    <section class="related-writing" aria-labelledby="related">
-      <h2 id="related">More writing on {{ project.title | escape }}</h2>
+    <section class="subsection" aria-labelledby="related">
+      <h2 id="related">Blog posts on {{ project.title | escape }}</h2>
       {% include post-list.html posts=related limit=3 %}
     </section>
   {% endif %}
-</div>
+</article>

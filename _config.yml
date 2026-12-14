@@ -12,10 +12,12 @@ defaults:
       type: posts
     values:
       layout: post
+      tab: Blog
   - scope:
       path: ""
       type: work
     values:
       layout: project
+      tab: Project
 exclude:
   - README.md
